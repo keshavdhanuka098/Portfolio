@@ -4,7 +4,7 @@
 
 B.Tech Information Technology · 3rd Year, 5th Semester · Expected Graduation 2028
 
-Live website: (https://portfoliokeshav-liart.vercel.app/)
+Live website: https://portfoliokeshav-liart.vercel.app/
 
 ---
 
