@@ -1,267 +1,47 @@
-# 🚀 Keshav Dhanuka — Personal Developer Portfolio
+# Keshov Dhanuka — Developer Portfolio
 
-<p align="center">
-  <strong>Crafting modern, scalable and immersive web experiences with React, TypeScript & Tailwind CSS.</strong>
-</p>
+**Full Stack Developer | AI Applications | DSA**
 
-<p align="center">
-🌐 <strong>Live Website:</strong> https://keshovdhanuka.netlify.app/
-</p>
+B.Tech Information Technology · 3rd Year, 5th Semester · Expected Graduation 2028
+
+Live website: https://keshovdhanuka.netlify.app/
 
 ---
 
-# 📖 Overview
+## Overview
 
-Welcome to my personal developer portfolio!
+Personal portfolio built with React 19, TypeScript, Tailwind CSS 4 and Vite. Sections: Hero, About, Achievements (2× Hackathon Finalist), Technical Stack, Projects (including LineZero, currently in progress), Experience & Learning and Contact.
 
-This portfolio represents my journey as a frontend developer, showcasing my technical expertise, featured projects, skills, certifications, and passion for building beautiful and performant web applications.
+Highlights: native cursor with proper pointer/hover feedback, smooth anchor scrolling, observer-based active navigation and scroll reveals (no scroll listeners), reduced-motion support, and a fully responsive layout.
 
-Rather than being a simple resume website, this portfolio is designed to provide an engaging experience through smooth animations, modern UI, responsive layouts, and thoughtful interactions.
+## Editing content
 
-Whether you're a recruiter, developer, or potential collaborator, this website provides everything you need to know about me and my work.
+All content lives in `src/data/`:
 
----
+- `profile.ts` – name, headline, summary, contact details, learning items
+- `achievements.ts` – hackathons (statuses exactly as on the CV)
+- `skills.ts` – categorized technical stack
+- `projects.ts` – projects; add `github` / `live` URLs to show the buttons (they are hidden when a URL is not set)
 
-# ✨ Features
-
-## 🎯 Modern Hero Section
-
-* Professional introduction
-* Animated headline
-* Call-to-action buttons
-* Social media links
-
----
-
-## 👨‍💻 About Me
-
-Learn more about
-
-* My background
-* Career goals
-* Development journey
-* Passion for technology
-
----
-
-## 🛠 Technical Skills
-
-Comprehensive overview of my technical stack including
-
-### Frontend
-
-* React
-* TypeScript
-* JavaScript (ES6+)
-* HTML5
-* CSS3
-* Tailwind CSS
-
-### Backend
-
-* Node.js
-* Express.js
-
-### Tools
-
-* Git
-* GitHub
-* VS Code
-* npm
-
----
-
-## 🚀 Featured Projects
-
-A collection of projects demonstrating
-
-* Frontend Development
-* Full Stack Applications
-* AI Integrated Projects
-* Interactive UI Design
-* API Integrations
-* Real-world Problem Solving
-
-Each project includes
-
-* Project description
-* Technology stack
-* GitHub Repository
-* Live Demo
-
----
-
-## 💼 Experience & Learning
-
-Highlights my
-
-* Learning journey
-* Practical experience
-* Continuous improvement
-* Technical growth
-
----
-
-## 📱 Fully Responsive Design
-
-Optimized for
-
-* Desktop
-* Laptop
-* Tablet
-* Mobile
-
----
-
-## ⚡ Performance Optimized
-
-* Fast loading
-* Optimized assets
-* Responsive UI
-* Clean component architecture
-
----
-
-# 🧰 Tech Stack
-
-## Frontend
-
-* React
-* TypeScript
-* Vite
-* Tailwind CSS
-
-## Backend
-
-* Node.js
-* Express.js
-
-## Programming Languages
-
-* JavaScript
-* TypeScript
-
-## Tools
-
-* Git
-* GitHub
-* VS Code
-* npm
-
----
-
-# 📂 Folder Structure
+## Structure
 
 ```text
 src/
-│
-├── assets/
-├── components/
-├── pages/
-├── hooks/
-├── data/
-├── utils/
+├── components/   Navbar, Hero, About, Achievements, Skills, Projects, Learning, Contact, Footer, Reveal
+├── data/         profile, achievements, skills, projects
+├── hooks/        useActiveSection, useCopy
 ├── App.tsx
 ├── main.tsx
 └── index.css
+public/           Keshov_Dhanuka_CV.pdf
 ```
 
----
-
-# 🚀 Getting Started
-
-## Clone Repository
-
-```bash
-git clone https://github.com/yourusername/portfolio.git
-```
-
----
-
-## Navigate
-
-```bash
-cd portfolio
-```
-
----
-
-## Install Dependencies
+## Getting started
 
 ```bash
 npm install
-```
-
----
-
-## Start Development Server
-
-```bash
-npm run dev
-```
-
----
-
-## Build Project
-
-```bash
+npm run dev      # http://localhost:3000
+npm run lint     # type check (tsc --noEmit)
 npm run build
-```
-
----
-
-## Preview Production Build
-
-```bash
 npm run preview
 ```
-
----
-
-# 🎯 Objectives
-
-This portfolio was built to
-
-* Showcase frontend expertise
-* Demonstrate modern UI/UX skills
-* Present personal projects professionally
-* Highlight technical capabilities
-* Create a memorable user experience
-* Connect with recruiters and fellow developers
-
----
-
-# 🌟 Key Highlights
-
-* Clean UI
-* Responsive Design
-* Modern Animations
-* Interactive Components
-* Component-Based Architecture
-* Performance Optimized
-* SEO Friendly
-* Easy Navigation
-
----
-
-# 🤝 Connect With Me
-
-If you'd like to collaborate, discuss opportunities, or simply connect, feel free to reach out.
-
-🌐 **Portfolio:** https://keshovdhanuka.netlify.app/
-
----
-
-# ⭐ Show Your Support
-
-If you found this project inspiring or useful, please consider giving the repository a **⭐ Star**.
-
-It helps support my work and motivates me to build even more exciting projects.
-
----
-
-# 👨‍💻 Author
-
-## Keshav Dhanuka
-
-Frontend Developer passionate about creating high-quality, scalable, and user-centric web applications with modern technologies and clean design principles.
