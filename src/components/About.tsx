@@ -1,5 +1,6 @@
 import { GraduationCap, Layers, Sparkles } from 'lucide-react';
 import { profile } from '../data/profile';
+import Portrait from './Portrait';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
@@ -15,19 +16,25 @@ export default function About() {
       <div className="container-x">
         <SectionHeading eyebrow="About" title="Building practical, production-oriented software" />
 
-        <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
-          <Reveal className="lg:col-span-3">
-            <p className="text-base leading-relaxed text-muted sm:text-lg">{profile.summary}</p>
-          </Reveal>
+        <div className="grid items-center gap-12 lg:grid-cols-5 lg:gap-14">
+          <div className="lg:col-span-2">
+            <Portrait />
+          </div>
 
-          <Reveal delay={120} className="lg:col-span-2">
-            <div className="card p-6">
-              <p className="eyebrow mb-4">Education</p>
-              <p className="text-lg font-semibold text-ink">{profile.academic.degree}</p>
-              <p className="mt-1 text-sm text-muted">{profile.academic.year}</p>
-              <p className="mt-1 text-sm text-muted">{profile.academic.graduation}</p>
-            </div>
-          </Reveal>
+          <div className="space-y-8 lg:col-span-3">
+            <Reveal>
+              <p className="text-base leading-relaxed text-muted sm:text-lg">{profile.summary}</p>
+            </Reveal>
+
+            <Reveal delay={120}>
+              <div className="card p-6">
+                <p className="eyebrow mb-4">Education</p>
+                <p className="text-lg font-semibold text-ink">{profile.academic.degree}</p>
+                <p className="mt-1 text-sm text-muted">{profile.academic.year}</p>
+                <p className="mt-1 text-sm text-muted">{profile.academic.graduation}</p>
+              </div>
+            </Reveal>
+          </div>
         </div>
 
         <ul className="mt-12 grid gap-4 md:grid-cols-3">
