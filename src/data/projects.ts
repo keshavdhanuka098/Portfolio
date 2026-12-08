@@ -1,63 +1,97 @@
+export interface StackGroup {
+  label: string;
+  items: string[];
+}
+
 export interface Project {
   id: string;
   title: string;
+  tagline: string;
   description: string;
   highlights: string[];
-  tags: string[];
+  stack: StackGroup[];
   github?: string;
   live?: string;
-  status?: 'in-progress';
+  ongoing?: boolean;
 }
 
-// Only links that are verifiably known are set. The CV shows Live/GitHub buttons for the
-// three completed projects but does not include their URLs, so `github` / `live` are left
-// undefined and the buttons are not rendered. Add the URLs here to enable them.
-export const currentProject: Project = {
-  id: 'linezero',
-  title: 'LineZero',
-  status: 'in-progress',
-  description:
-    'An intelligent queue management platform featuring predictive forecasting, a real-time digital twin and self-healing optimization to reduce waiting times and improve operational efficiency.',
-  highlights: [
-    'Predictive Queue Forecasting',
-    'Interactive Queue Digital Twin',
-    'Self-Healing Queue Optimization',
-    'SLA & Customer Experience Intelligence',
-  ],
-  // Stack taken from the LineZero repository README (FastAPI + SimPy back end, React + TypeScript front end).
-  tags: ['React', 'TypeScript', 'Python', 'FastAPI', 'SimPy'],
-  github: 'https://github.com/keshavdhanuka098/linezero',
-};
-
+// Stacks are taken from each repository's package.json / requirements.txt / README
+// (github.com/keshavdhanuka098). Live links are only the ones the READMEs list.
 export const projects: Project[] = [
   {
-    id: 'careerpath-ai',
-    title: 'CareerPath AI',
+    id: 'ghostgrid',
+    title: 'GhostGrid',
+    tagline: 'Infrastructure dependency explorer',
+    ongoing: true,
     description:
-      'Full-stack AI career guidance platform that helps students and professionals find suitable career paths from their skills and interests.',
+      'Maps how infrastructure assets depend on each other, versions the graph like code (Graph-Git), runs what-if failure cascades and extracts graph features for machine learning.',
     highlights: [
-      'Personalized career recommendations',
-      'Salary insights',
-      'Learning roadmaps',
-      'Skill-gap analysis',
-      'JWT authentication and admin panel',
+      'Graph-Git: version the dependency graph like code',
+      'What-if failure and cascade simulation',
+      'Graph feature extraction for ML',
+      'Optional Gemini / Groq AI explanations',
     ],
-    tags: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'JWT Auth', 'AI APIs'],
+    stack: [
+      { label: 'Frontend', items: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS 4'] },
+      { label: 'Backend', items: ['Node.js', 'Express 5', 'SQLite', 'FastAPI'] },
+      { label: 'ML / AI', items: ['Python', 'scikit-learn', 'XGBoost', 'Gemini', 'Groq'] },
+    ],
+    github: 'https://github.com/keshavdhanuka098/ghostgrid',
   },
   {
-    id: 'dermiscope',
-    title: 'Dermiscope',
+    id: 'linezero',
+    title: 'LineZero',
+    tagline: 'Queue intelligence with a Digital Twin',
+    ongoing: true,
     description:
-      'AI-assisted dermatology analysis platform for skin condition awareness, with clear reporting in a responsive health-tech interface.',
-    highlights: ['Multi-step skin image analysis workflow', 'AI API integration', 'Responsive health-tech interface'],
-    tags: ['React', 'JavaScript', 'AI APIs', 'CSS'],
+      'Monitor, predict, simulate and optimize waiting lines. A digital twin starts from the real queue state, projects it forward, injects failures and surges, and evaluates self-healing recovery plans.',
+    highlights: [
+      'Predictive queue forecasting',
+      'Interactive queue Digital Twin',
+      'Self-healing queue optimization',
+      'SLA & customer experience intelligence',
+    ],
+    stack: [
+      { label: 'Frontend', items: ['React 18', 'TypeScript', 'Vite', 'Zustand', 'Recharts', 'GSAP', 'Three.js'] },
+      { label: 'Backend', items: ['Python', 'FastAPI', 'SQLAlchemy', 'SimPy'] },
+      { label: 'ML', items: ['scikit-learn', 'NumPy', 'pandas'] },
+    ],
+    github: 'https://github.com/keshavdhanuka098/linezero',
   },
   {
-    id: 'stock-market-simulator',
-    title: 'Stock Market Simulator',
+    id: 'royalthrottle',
+    title: 'RoyalThrottle',
+    tagline: 'Cinematic Royal Enfield showcase',
     description:
-      'Virtual stock trading simulator for practicing investment strategies without financial risk.',
-    highlights: ['Simulated trading engine', 'Portfolio tracker', 'Interactive performance charts', 'Market visualizations'],
-    tags: ['React', 'Chart.js', 'JavaScript'],
+      'A luxury-inspired Royal Enfield showcase with immersive scrolling effects, an interactive bike gallery and detailed specifications, from vintage classics to the latest models.',
+    highlights: [
+      'Cinematic scroll animations',
+      'Interactive bike showcase and gallery',
+      'Vintage to latest collection with specs',
+    ],
+    stack: [
+      { label: 'Frontend', items: ['React', 'Vite', 'Tailwind CSS'] },
+      { label: 'Motion & 3D', items: ['Framer Motion', 'GSAP', 'Three.js'] },
+    ],
+    github: 'https://github.com/keshavdhanuka098/royalthrottle',
+    live: 'https://royallthrottle.netlify.app/',
+  },
+  {
+    id: 'ai-spend-auditor',
+    title: 'AI Spend Auditor',
+    tagline: 'Audit engine for AI tool spending',
+    description:
+      'A SaaS landing page plus an interactive audit engine that benchmarks a team’s AI subscriptions, flags redundant seats and surfaces savings, with a live dashboard comparing current and optimized spend.',
+    highlights: [
+      'Precision audit engine with tool benchmarks',
+      'Recharts dashboard: current vs optimized spend',
+      'Audit history saved locally, one-click export',
+    ],
+    stack: [
+      { label: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'] },
+      { label: 'Motion & Data', items: ['Framer Motion', 'Recharts', 'Lucide'] },
+    ],
+    github: 'https://github.com/keshavdhanuka098/ai-spend-auditor',
+    live: 'https://ai-spend-auditor-gamma.vercel.app/',
   },
 ];

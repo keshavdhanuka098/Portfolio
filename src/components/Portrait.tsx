@@ -68,7 +68,7 @@ export default function Portrait() {
             <div className="relative h-full w-full overflow-hidden rounded-full bg-surface-2 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.9)] ring-1 ring-line transition-[transform,box-shadow] duration-500 ease-out group-hover:scale-[1.03] group-hover:shadow-[0_0_56px_rgb(59_130_246/0.32)]">
               <img
                 src="/profile.webp"
-                alt="Portrait of Keshov Dhanuka in a dark blazer and white shirt"
+                alt="Portrait of Keshov Dhanuka in a grey jacket and pink polo on a beach"
                 width={315}
                 height={316}
                 loading="lazy"

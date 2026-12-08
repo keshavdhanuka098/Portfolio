@@ -4,7 +4,7 @@ import { storyChapters } from '../data/story';
 /**
  * Fixed, non-interactive animated backdrop.
  *  - Primary: three.js scene (lazy-loaded): rotating network graph with data packets travelling along
- *    edges, a counter-rotating wireframe torus-knot core, and a starfield. It travels, rotates and
+ *    edges, and a starfield. It travels, rotates and
  *    speeds up while you scroll, and is tinted by the active story chapter.
  *  - Fallback: if WebGL is unavailable, a 2D canvas network animates instead, so the page is never static.
  *  - "Reduce motion" users get a calmer, slower version (never a dead page).
@@ -104,17 +104,6 @@ export default function Background3D() {
       const packetMat = new THREE.PointsMaterial({ color: 0xffffff, size: small ? 0.17 : 0.14, transparent: true, opacity: 0.95, depthWrite: false });
       world.add(new THREE.Points(packetGeo, packetMat));
 
-      // ---- Core ----
-      const knotGeo = new THREE.TorusKnotGeometry(1.15, 0.32, small ? 90 : 160, 10, 2, 3);
-      const knotMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, wireframe: true, transparent: true, opacity: 0.22 });
-      const knot = new THREE.Mesh(knotGeo, knotMat);
-      world.add(knot);
-
-      const shellGeo = new THREE.IcosahedronGeometry(2.3, 1);
-      const shellMat = new THREE.MeshBasicMaterial({ color: 0x3b82f6, wireframe: true, transparent: true, opacity: 0.1 });
-      const shell = new THREE.Mesh(shellGeo, shellMat);
-      world.add(shell);
-
       // ---- Starfield ----
       const starCount = small ? 350 : 800;
       const starPos = new Float32Array(starCount * 3);
@@ -129,7 +118,7 @@ export default function Background3D() {
       const stars = new THREE.Points(starGeo, starMat);
       scene.add(stars);
 
-      disposables.push(lineGeo, lineMat, nodeGeo, nodeMat, packetGeo, packetMat, knotGeo, knotMat, shellGeo, shellMat, starGeo, starMat);
+      disposables.push(lineGeo, lineMat, nodeGeo, nodeMat, packetGeo, packetMat, starGeo, starMat);
 
       let wide = window.innerWidth >= 1024;
       const layout = () => {
@@ -146,7 +135,7 @@ export default function Background3D() {
 
       const a = new THREE.Vector3();
       const b = new THREE.Vector3();
-      const clock = new THREE.Clock();
+      const t0 = performance.now();
       let last = 0;
       let smoothScroll = 0;
       let lastY = window.scrollY;
@@ -172,8 +161,6 @@ export default function Background3D() {
         tintTarget.set(chapter ? chapter.tint : 0x3b82f6);
         tint.lerp(tintTarget, Math.min(1, dt * 2));
         lineMat.color.copy(tint);
-        knotMat.color.copy(tint).lerp(baseNodes, 0.35);
-        shellMat.color.copy(tint);
         nodeMat.color.copy(tint).lerp(baseNodes, 0.6);
         speed += ((chapter ? 1.6 : 1) - speed) * Math.min(1, dt * 2);
 
@@ -189,13 +176,8 @@ export default function Background3D() {
         world.position.y = (wide ? 0 : 1) + smoothScroll * 2.2 * m - Math.cos(smoothScroll * Math.PI * 3) * 0.5 * m;
         camera.position.z = 10 - smoothScroll * 2.2 * m + Math.abs(velocity) * 0.4 * m;
 
-        knot.rotation.x = t * 0.2 * m;
-        knot.rotation.y = -t * 0.14 * m;
-        shell.rotation.y = -t * 0.06 * m;
-        shell.rotation.z = t * 0.04 * m;
         stars.position.y = smoothScroll * 6 * m;
         stars.position.x = -smoothScroll * 2 * m;
-        knot.scale.setScalar(1 + Math.sin(t * 0.8) * 0.03);
 
         for (let i = 0; i < packets.length; i++) {
           const p = packets[i];
@@ -218,7 +200,9 @@ export default function Background3D() {
       };
 
       const tick = () => {
-        const t = clock.getElapsedTime();
+        // The pinned Projects scene has its own backdrop; skip rendering here to keep scrolling smooth.
+        if (document.documentElement.dataset.pinned === '1') return;
+        const t = (performance.now() - t0) / 1000;
         const dt = Math.min(0.05, t - last);
         last = t;
         update(t, dt);

@@ -19,7 +19,7 @@ export const contact = {
   phone: { label: '+91-8420930585', href: 'tel:+918420930585' },
   github: { label: 'github.com/keshavdhanuka098', href: 'https://github.com/keshavdhanuka098' },
   linkedin: { label: 'linkedin.com/in/keshov-dhanuka', href: 'https://linkedin.com/in/keshov-dhanuka' },
-  instagram: { label: 'instagram.com/keshav_dhanuka', href: 'https://instagram.com/keshav_dhanuka' },
+  instagram: { label: 'instagram.com/keshav_dhanuka___', href: 'https://www.instagram.com/keshav_dhanuka___/' },
   location: 'Kolkata, West Bengal, India',
 } as const;
 

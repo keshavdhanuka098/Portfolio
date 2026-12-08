@@ -2,6 +2,8 @@ import { useCallback, useState } from 'react';
 import About from './components/About';
 import Achievements from './components/Achievements';
 import Background3D from './components/Background3D';
+import Cursor from './components/Cursor';
+import ScrollProgress from './components/ScrollProgress';
 import Contact from './components/Contact';
 import CVModal from './components/CVModal';
 import Footer from './components/Footer';
@@ -27,6 +29,8 @@ export default function App() {
         Skip to content
       </a>
       <Loader />
+      <ScrollProgress />
+      <Cursor />
       <Background3D />
       <Navbar onOpenCV={openCV} />
       <main className="relative z-10">

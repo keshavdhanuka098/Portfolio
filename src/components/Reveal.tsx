@@ -24,10 +24,11 @@ interface RevealProps {
   as?: ElementType;
   delay?: number;
   className?: string;
+  variant?: 'up' | 'blur' | 'left' | 'scale';
 }
 
 /** Fades/slides content in once when it enters the viewport. Opacity + transform only. */
-export default function Reveal({ children, as: Tag = 'div', delay = 0, className = '' }: RevealProps) {
+export default function Reveal({ children, as: Tag = 'div', delay = 0, className = '', variant = 'up' }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -43,7 +44,7 @@ export default function Reveal({ children, as: Tag = 'div', delay = 0, className
   }, []);
 
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={{ '--d': `${delay}ms` } as CSSProperties}>
+    <Tag ref={ref} className={`reveal reveal-${variant} ${className}`} style={{ '--d': `${delay}ms` } as CSSProperties}>
       {children}
     </Tag>
   );
